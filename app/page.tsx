@@ -7,101 +7,126 @@ import { motion } from 'framer-motion';
 export default function Home() {
     const links = [
         {
-            title: "Uzum Market Do'konim",
-            subtitle: "Electronics & Accessories",
+            title: "Uzum Market Store",
+            subtitle: "Premium Electronics",
             href: "https://uzum.uz",
             icon: ShoppingBag,
             variant: "primary" as const
         },
         {
             title: "Textile Factory",
-            subtitle: "High Quality Fabric Manufacturer",
+            subtitle: "Global Fabric Manufacturer",
             href: "#",
             icon: Factory,
             variant: "default" as const
         },
         {
-            title: "Vibe Coding Journey",
-            subtitle: "My Development Portfolio",
+            title: "Vibe Coding",
+            subtitle: "Full-Stack Development",
             href: "#",
             icon: Code,
             variant: "default" as const
         },
         {
             title: "Telegram Channel",
-            subtitle: "Join the community",
+            subtitle: "Join the Community",
             href: "https://t.me",
             icon: Send,
             variant: "default" as const
         },
         {
             title: "Instagram",
-            subtitle: "Follow my daily life",
+            subtitle: "Lifestyle & Behind the Scenes",
             href: "https://instagram.com",
             icon: Instagram,
             variant: "default" as const
         }
     ];
 
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        show: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.1,
+                delayChildren: 0.3
+            }
+        }
+    };
+
     return (
-        <main className="min-h-screen w-full bg-[#0a0a0a] flex items-center justify-center overflow-hidden relative">
-            {/* Background gradients (Fixed to screen) */}
-            <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px] pointer-events-none" />
-            <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
+        <main className="min-h-screen w-full bg-[#030303] flex flex-col md:flex-row items-center justify-center p-6 md:p-12 overflow-hidden font-sans selection:bg-white/20">
 
-            {/* Desktop: Full Screen Container */}
-            <div className="w-full h-full relative flex flex-col z-10">
-                <div className="w-full h-full px-6 py-6 md:px-16 md:py-12 flex flex-col md:grid md:grid-cols-2 md:gap-16 items-center md:items-center space-y-8 md:space-y-0 relative">
-                    {/* Profile Section */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.5 }}
-                        className="text-center md:text-left space-y-4 w-full flex flex-col items-center md:items-start justify-center h-full"
-                    >
-                        <div className="relative inline-block">
-                            <div className="w-32 h-32 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-white/10 shadow-2xl relative z-10 transition-all duration-300">
-                                {/* Fallback avatar if no image */}
-                                <div className="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center text-4xl md:text-7xl">
-                                    👨🏻‍💻
-                                </div>
-                            </div>
-                            {/* Glow behind avatar */}
-                            <div className="absolute inset-0 bg-purple-500/30 blur-2xl -z-10 rounded-full transform scale-110" />
-                        </div>
+            {/* Cinematic Background Glows */}
+            <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
+                <div className="absolute top-[-20%] left-[-10%] w-[800px] h-[800px] bg-indigo-900/10 rounded-full blur-[180px] opacity-60 mix-blend-screen animate-pulse duration-[10000ms]" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-blue-900/10 rounded-full blur-[150px] opacity-50 mix-blend-screen" />
+            </div>
 
-                        <div>
-                            <h1 className="text-3xl md:text-5xl lg:text-7xl font-bold tracking-tight text-white mb-2">Komil Ibrohimov</h1>
-                            <p className="text-sm md:text-xl font-medium text-purple-400 uppercase tracking-widest mb-6">Build • Ship • Scale</p>
-                            <div className="flex flex-wrap justify-center md:justify-start gap-2 text-sm md:text-sm lg:text-base text-gray-400">
-                                <span className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default">Uzum Merchant</span>
-                                <span className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default">Textile Owner</span>
-                                <span className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default">Vibe Coder</span>
+            <div className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 relative z-10 h-full items-center">
+
+                {/* Hero / Profile Section */}
+                <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    className="flex flex-col items-center md:items-start text-center md:text-left space-y-8"
+                >
+                    <div className="relative group">
+                        <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden ring-1 ring-white/10 shadow-2xl relative z-10">
+                            {/* Avatar or Memoji */}
+                            <div className="w-full h-full bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a] flex items-center justify-center text-6xl">
+                                👨🏻‍💻
                             </div>
                         </div>
-                    </motion.div>
+                        {/* Subtle glow behind avatar */}
+                        <div className="absolute inset-0 bg-white/5 blur-2xl rounded-full scale-150 opacity-0 group-hover:opacity-30 transition-opacity duration-700" />
+                    </div>
 
-                    {/* Links Section */}
-                    <div className="w-full h-full flex flex-col justify-center items-center md:items-stretch space-y-3 md:space-y-4 overflow-y-auto md:overflow-visible py-4 no-scrollbar">
-                        {links.map((link, index) => (
-                            <LinkCard
-                                key={index}
-                                index={index}
-                                {...link}
-                            />
+                    <div className="space-y-4">
+                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-white drop-shadow-2xl">
+                            Komil<br />Ibrohimov.
+                        </h1>
+                        <p className="text-lg md:text-2xl font-light text-zinc-400 tracking-wide max-w-md leading-relaxed">
+                            Building digital products & scaling physical businesses.
+                        </p>
+                    </div>
+
+                    {/* Minimalist Tags */}
+                    <div className="flex flex-wrap justify-center md:justify-start gap-3 md:gap-6 pt-2">
+                        {['Entrepreneur', 'Manufacturer', 'Developer'].map((tag, i) => (
+                            <span key={i} className="text-xs md:text-sm font-medium tracking-widest uppercase text-zinc-500 border-b border-transparent hover:border-zinc-500 hover:text-zinc-300 transition-all duration-300 pb-0.5 cursor-default">
+                                {tag}
+                            </span>
                         ))}
                     </div>
-                </div>
+                </motion.div>
 
-                <motion.footer
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.8 }}
-                    className="absolute bottom-4 left-0 right-0 text-center text-xs text-gray-600 z-20"
+                {/* Staggered Links Section */}
+                <motion.div
+                    variants={containerVariants}
+                    initial="hidden"
+                    animate="show"
+                    className="w-full flex flex-col gap-4 max-w-md mx-auto md:max-w-none md:mx-0"
                 >
-                    Built with <span className="text-purple-500 font-bold">Vibe Coding</span> on Google Antigravity
-                </motion.footer>
+                    {links.map((link, index) => (
+                        <LinkCard
+                            key={index}
+                            index={index}
+                            {...link}
+                        />
+                    ))}
+                </motion.div>
             </div>
+
+            <motion.footer
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.5, duration: 1 }}
+                className="absolute bottom-6 left-0 right-0 text-center text-[10px] md:text-xs text-zinc-600 tracking-widest uppercase z-20"
+            >
+                Designed by Vibe Coding
+            </motion.footer>
         </main>
     );
 }
